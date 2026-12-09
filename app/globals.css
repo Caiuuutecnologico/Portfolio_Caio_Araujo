@@ -160,12 +160,21 @@ h1 { display: flex; align-items: baseline; min-height: 1.04em; margin: 0; font-s
 .github-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 106px; padding: 10px 13px; border-radius: 10px; background: #0D1117; color: #fff; font-size: 13px; font-weight: 600; transition: border-color 180ms ease, transform 180ms ease; }
 .github-button:hover { transform: translateY(-2px); border-color: #428EEF; }
 .github-button svg { width: 23px; height: 23px; padding: 0; background: transparent; color: #fff; }
-.hardware-category { margin-top: 82px; }
-.project-card-hardware { min-height: 0; padding: 25px; }
-.project-card-hardware .project-card-content { max-width: 790px; margin: 34px 0 30px; }
-.project-card-hardware .project-card-content h3 { font-size: 24px; }
-.project-card-hardware .project-card-content p { max-width: 740px; font-size: 14px; line-height: 1.95; }
-.project-card-hardware .project-card-bottom { flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
+.personal-projects { margin-top: 112px; }
+.personal-projects-header { margin-bottom: 36px; }
+.personal-project-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 22px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: color-mix(in srgb, var(--accent) 65%, var(--line)) var(--line);
+  scrollbar-width: thin;
+}
+.personal-project-track .project-card {
+  flex: 0 0 clamp(280px, 31vw, 350px);
+  scroll-snap-align: start;
+}
 
 .theme-toggle { position: fixed; z-index: 10; right: 26px; bottom: 24px; display: flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--background); color: var(--foreground); box-shadow: 0 8px 30px color-mix(in srgb, var(--foreground) 13%, transparent); cursor: pointer; transition: transform 180ms ease, background 350ms ease, color 350ms ease; }
 .theme-toggle:hover { transform: translateY(-3px); }
@@ -195,7 +204,7 @@ h1 { display: flex; align-items: baseline; min-height: 1.04em; margin: 0; font-s
   .web-project-grid { grid-template-columns: 1fr 1fr; }
   .project-card { min-height: 290px; }
   .project-card-content { margin-top: 28px; }
-  .hardware-category { margin-top: 64px; }
+  .personal-projects { margin-top: 88px; }
 }
 
 @media (max-width: 420px) {
@@ -209,8 +218,7 @@ h1 { display: flex; align-items: baseline; min-height: 1.04em; margin: 0; font-s
   .project-card { min-height: 260px; }
   .category-heading > div { gap: 8px; }
   .category-heading h3 { font-size: 19px; }
-  .project-card-hardware { min-height: 0; }
-  .project-card-hardware .project-card-bottom { align-items: flex-start; flex-direction: column; }
+  .personal-project-track .project-card { flex-basis: min(82vw, 330px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,37 +2,46 @@ type Project = {
   title: string;
   description: string;
   technologies: string[];
-  kind: "web" | "hardware";
 };
 
-const webProjects: Project[] = [
+const academicProjects: Project[] = [
   {
     title: "Projeto web 01",
     description: "Uma breve apresentação do problema, da proposta e do que foi desenvolvido neste projeto acadêmico.",
     technologies: ["React", "TypeScript", "CSS"],
-    kind: "web",
   },
   {
     title: "Projeto web 02",
     description: "Conte aqui os principais recursos da aplicação e o que você aprendeu durante o desenvolvimento.",
     technologies: ["Next.js", "TypeScript", "API"],
-    kind: "web",
   },
   {
     title: "Projeto web 03",
     description: "Descreva em poucas linhas o objetivo do projeto e como a solução atende às necessidades propostas.",
     technologies: ["JavaScript", "HTML", "CSS"],
-    kind: "web",
+  },
+  {
+    title: "Projeto web 04",
+    description: "Uma breve apresentação do problema, da proposta e do que foi desenvolvido neste projeto acadêmico.",
+    technologies: ["React", "Node.js", "CSS"],
+  },
+  {
+    title: "Projeto web 05",
+    description: "Conte aqui os principais recursos da aplicação e o que você aprendeu durante o desenvolvimento.",
+    technologies: ["Next.js", "TypeScript", "API"],
+  },
+  {
+    title: "Projeto web 06",
+    description: "Descreva em poucas linhas o objetivo do projeto e como a solução atende às necessidades propostas.",
+    technologies: ["JavaScript", "HTML", "CSS"],
   },
 ];
 
-const hardwareProject: Project = {
-  title: "Projeto de hardware",
-  description:
-    "Apresente aqui o objetivo do projeto e explique como a solução funciona por completo. Este espaço maior permite detalhar os componentes físicos utilizados, as conexões entre eles, a lógica de funcionamento e a integração com o software — incluindo aspectos que não ficam visíveis no código-fonte.",
-  technologies: ["Arduino", "C++", "Sensores"],
-  kind: "hardware",
-};
+const personalProjects: Project[] = Array.from({ length: 9 }, (_, index) => ({
+  title: `Projeto pessoal ${String(index + 1).padStart(2, "0")}`,
+  description: "Apresente o objetivo, os principais recursos e os aprendizados deste projeto pessoal.",
+  technologies: ["React", "TypeScript", "CSS"],
+}));
 
 function GithubIcon() {
   return (
@@ -44,7 +53,7 @@ function GithubIcon() {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className={`project-card project-card-${project.kind}`}>
+    <article className="project-card">
       <div className="project-card-content">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
@@ -90,20 +99,25 @@ export default function ProjectSection() {
             </div>
           </div>
           <div className="web-project-grid">
-            {webProjects.map((project) => (
+            {academicProjects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}
           </div>
         </section>
 
-        <section className="project-category hardware-category" aria-labelledby="hardware-projects-title">
-          <div className="category-heading">
-            <div>
-              <span className="category-index">02 /</span>
-              <h3 id="hardware-projects-title">Projetos de hardware</h3>
-            </div>
+        <section className="personal-projects" aria-labelledby="personal-projects-title">
+          <header className="projects-header personal-projects-header">
+            <p className="projects-eyebrow"><span /> IDEIAS FORA DA GRADUAÇÃO</p>
+            <h2 id="personal-projects-title">Projetos <span>pessoais</span></h2>
+            <p className="projects-intro">
+              Projetos criados por curiosidade, iniciativa e vontade de experimentar.
+            </p>
+          </header>
+          <div className="personal-project-track" aria-label="Projetos pessoais, role horizontalmente para navegar">
+            {personalProjects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
           </div>
-          <ProjectCard project={hardwareProject} />
         </section>
       </div>
     </section>
