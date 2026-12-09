@@ -161,12 +161,12 @@ h1 { display: flex; align-items: baseline; min-height: 1.04em; margin: 0; font-s
 .github-button:hover { transform: translateY(-2px); border-color: #428EEF; }
 .github-button svg { width: 23px; height: 23px; padding: 0; background: transparent; color: #fff; }
 .personal-projects { margin-top: 112px; }
-.personal-projects-header { margin-bottom: 36px; }
+.personal-projects-header { margin-bottom: 60px; }
 .personal-project-track {
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  padding: 4px 2px 22px;
+  padding: 10px 2px 22px;
   scroll-snap-type: x mandatory;
   scrollbar-color: color-mix(in srgb, var(--accent) 65%, var(--line)) var(--line);
   scrollbar-width: thin;
