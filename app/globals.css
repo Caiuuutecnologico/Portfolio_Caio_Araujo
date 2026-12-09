@@ -20,10 +20,10 @@
   --muted: #b6a7ac;
   --surface: rgba(255, 255, 255, 0.045);
   --line: rgba(255, 238, 241, 0.13);
-  --accent: #ff625f;
-  --accent-deep: #cf3044;
-  --accent-soft: #ff8a70;
-  --glow: rgba(235, 64, 72, 0.2);
+  --accent: #69aaff;
+  --accent-deep: #3478d4;
+  --accent-soft: #78c8ff;
+  --glow: rgba(61, 139, 255, 0.2);
 }
 
 @theme inline {
